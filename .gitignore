@@ -1,0 +1,26 @@
+node_modules/
+dist/
+dist-electron/
+release/
+release-build/
+*.log
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit real env files (.env.example is OK)
+.env
+.env.local
+.env.*.local
+*.db
+*.db-journal
+
+apps/server/data/
+apps/desktop/.vite/
+apps/desktop/build/icon.ico
+apps/desktop/build/icon.png
+apps/desktop/build/updater/
+
+# Local packaging / rollback snapshots / installers
+.updater-v2-rollback-*/
+*.blockmap
+*.exe

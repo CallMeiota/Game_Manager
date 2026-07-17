@@ -1,0 +1,23 @@
+{
+  "name": "@game-manager/updater",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "game-manager-updater": "./dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ./scripts/bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "package:windows": "npm run build && node ./scripts/package-windows.mjs"
+  },
+  "dependencies": {
+    "@game-manager/shared": "file:../../packages/shared"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@yao-pkg/pkg": "^6.21.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  }
+}

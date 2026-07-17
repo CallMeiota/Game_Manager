@@ -1,0 +1,28 @@
+{
+  "name": "game-manager",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Game Manager desktop client and owner-managed download server.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w @game-manager/server",
+    "dev:desktop": "npm run dev -w @game-manager/desktop",
+    "build": "npm run build -w @game-manager/shared && npm run build -w @game-manager/server && npm run build -w @game-manager/updater && npm run build -w @game-manager/desktop",
+    "typecheck": "npm run typecheck -w @game-manager/shared && npm run typecheck -w @game-manager/server && npm run typecheck -w @game-manager/updater && npm run typecheck -w @game-manager/desktop",
+    "test": "npm run test -w @game-manager/server",
+    "package:windows": "npm run package:windows -w @game-manager/desktop",
+    "write-update-manifest": "npm run write-update-manifest -w @game-manager/desktop"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "app-builder-bin": "5.0.0-alpha.10",
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.8.3"
+  }
+}
